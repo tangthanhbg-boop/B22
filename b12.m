@@ -1,0 +1,18 @@
+x=-15:0.05:15;
+fx=cos(3*x).*exp(-(x.^2));
+gx=sin(x).*exp(-2*(x.^2))+2*i*exp(-(x.^4)./2).*(cos(x).^2);
+g1=real(gx);
+g2=imag(gx);
+fx1=diff(fx)/0.05;
+fx2=gradient(fx,0.05);
+fx3=del2(fx,0.05);
+g11=diff(g1)/0.05;
+g12=gradient(g1,0.05);
+g13=del2(g1,0.05);
+g21=diff(g2)/0.05;
+g22=gradient(g2,0.05);
+g23=del2(g2,0.05);
+x1=x(1:end-1);
+x2=x(1:end-2);
+plot(x1,fx1,x,fx2,x,fx3,x1,g11,x,g12,x,g13,x1,g21,x,g22,x,g23);
+grid on;
